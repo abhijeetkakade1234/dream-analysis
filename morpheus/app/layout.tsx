@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Mono } from "next/font/google";
+import { Newsreader, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const headingFont = Cormorant_Garamond({
+const headingFont = Newsreader({
   variable: "--font-heading",
-  weight: ["300", "400", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
   subsets: ["latin"],
 });
 
-const monoFont = DM_Mono({
+const monoFont = Space_Grotesk({
   variable: "--font-mono",
-  weight: ["300", "400", "500"],
+  weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
 });
 

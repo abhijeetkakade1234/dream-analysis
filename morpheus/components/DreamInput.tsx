@@ -10,13 +10,16 @@ interface DreamInputProps {
 export function DreamInput({ onSend, isLoading }: DreamInputProps) {
   const [value, setValue] = useState("");
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function submitCurrentValue() {
     const trimmed = value.trim();
     if (!trimmed || isLoading) return;
-
     setValue("");
     await onSend(trimmed);
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    await submitCurrentValue();
   }
 
   return (
@@ -27,23 +30,20 @@ export function DreamInput({ onSend, isLoading }: DreamInputProps) {
         onKeyDown={async (event) => {
           if (event.key === "Enter" && !event.shiftKey) {
             event.preventDefault();
-            const trimmed = value.trim();
-            if (!trimmed || isLoading) return;
-            setValue("");
-            await onSend(trimmed);
+            await submitCurrentValue();
           }
         }}
         placeholder="Describe your dream..."
-        className="min-h-28 rounded-2xl border border-[var(--border)] bg-[var(--bg-input)] p-4 text-[18px] outline-none ring-[var(--accent)] placeholder:text-[var(--ink-ghost)] focus:ring-2"
+        className="min-h-24 rounded-2xl border border-[var(--border)] bg-[var(--bg-input)] p-3 text-base outline-none ring-[var(--accent)] placeholder:text-[var(--ink-ghost)] focus:ring-2"
       />
       <div className="flex items-center justify-between gap-3">
-        <p className="mono text-[10px] uppercase tracking-[0.14em] text-[var(--ink-ghost)]">
+        <p className="mono text-[9px] uppercase tracking-[0.12em] text-[var(--ink-ghost)]">
           Enter to send · Shift+Enter for new line
         </p>
         <button
           type="submit"
           disabled={isLoading || !value.trim()}
-          className="mono rounded-lg border border-[var(--border-glow)] bg-[var(--accent-soft)] px-4 py-2 text-[11px] uppercase tracking-[0.12em] text-[var(--accent)] transition hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mono rounded-lg border border-[var(--border-glow)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-[10px] uppercase tracking-[0.12em] text-[var(--accent)] transition hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isLoading ? "Analyzing..." : "Send"}
         </button>

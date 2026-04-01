@@ -16,7 +16,7 @@ export function MessageBubble({ message, timestamp }: MessageBubbleProps) {
         {timestamp ? <span className="text-[var(--ink-ghost)]">{timestamp}</span> : null}
       </div>
       <div
-        className={`max-w-[92%] rounded-2xl border px-4 py-3 text-[18px] leading-relaxed md:max-w-[85%] ${
+        className={`max-w-[92%] rounded-2xl border px-3.5 py-2.5 text-[15px] leading-relaxed md:max-w-[85%] ${
           isUser
             ? "ml-auto border-[var(--border-glow)] bg-[var(--user-bg)] text-[var(--ink)]"
             : "border-[var(--border)] bg-[var(--ai-bg)] text-[var(--ink)]"
